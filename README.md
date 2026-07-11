@@ -16,11 +16,11 @@ summarize voice notes, and suggest follow-ups.
   > `openai/gpt-oss-20b` are Groq's official recommended replacements for these exact models, so
   > they're used here as drop-in equivalents preserving the same "small model for extraction, larger
   > model for tool-calling" architecture the spec intended.
-- **Database:** SQLite locally for this submission (zero-setup, fast to demo). The schema and
-  ORM layer (SQLAlchemy) are database-agnostic, so swapping to the spec's requested
-  MySQL/PostgreSQL is a one-line change to `DATABASE_URL` — no code changes needed. Both the
+- **Database:** PostgreSQL (via `DATABASE_URL`; running on a free [Neon](https://neon.tech)
+  instance for this submission). MySQL is also supported by swapping the URL scheme — both
   `psycopg2-binary` (Postgres) and `pymysql` (MySQL) drivers are already included in
-  `requirements.txt` for this.
+  `requirements.txt`. SQLite is available as a local-only fallback but is **not** what the
+  assignment spec asks for, so it isn't the default here.
 
 ## LangGraph Agent — Role & Tools
 
@@ -77,10 +77,11 @@ venv\Scripts\activate
 pip install -r requirements.txt
 copy .env.example .env
 ```
-Open `.env` and fill in your key. Get a free Groq API key at https://console.groq.com/keys:
+Open `.env` and fill in your keys. Get a free Groq API key at https://console.groq.com/keys
+and a free Postgres instance at https://neon.tech or https://supabase.com:
 ```
 GROQ_API_KEY=gsk_your_key_here
-DATABASE_URL=sqlite:///./hcp_crm.db
+DATABASE_URL=postgresql://user:password@your-neon-host.neon.tech/hcp_crm?sslmode=require
 ```
 Run the server:
 ```cmd
@@ -112,19 +113,19 @@ Visit `http://localhost:5173`.
 ## Switching Databases
 `DATABASE_URL` controls the backend, and both drivers are already in `requirements.txt`.
 
-**This submission runs on (default):**
+**This submission runs on (default, matches the assignment spec):**
 ```
-DATABASE_URL=sqlite:///./hcp_crm.db
-```
-
-**PostgreSQL** (matches the assignment spec — free instance at [Neon](https://neon.tech) or [Supabase](https://supabase.com)):
-```
-DATABASE_URL=postgresql://user:password@ep-example.neon.tech/hcp_crm?sslmode=require
+DATABASE_URL=postgresql://user:password@your-neon-host.neon.tech/hcp_crm?sslmode=require
 ```
 
 **MySQL:**
 ```
 DATABASE_URL=mysql+pymysql://user:password@localhost:3306/hcp_crm
+```
+
+**SQLite (local-only fallback, not spec-compliant):**
+```
+DATABASE_URL=sqlite:///./hcp_crm.db
 ```
 
 Restart the backend after changing this value.
