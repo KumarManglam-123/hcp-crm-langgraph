@@ -9,7 +9,13 @@ summarize voice notes, and suggest follow-ups.
 - **Frontend:** React + Redux Toolkit, Google Inter font
 - **Backend:** Python, FastAPI
 - **AI Agent:** LangGraph
-- **LLMs (Groq):** `llama-3.3-70b-versatile` for tool-calling/agent orchestration, `gemma2-9b-it` for lightweight extraction/summarization
+- **LLMs (Groq):** `openai/gpt-oss-120b` for tool-calling/agent orchestration, `openai/gpt-oss-20b` for lightweight extraction/summarization.
+  > **Note:** the assignment spec named `llama-3.3-70b-versatile` and `gemma2-9b-it`. Both were
+  > discontinued by Groq (see [console.groq.com/docs/deprecations](https://console.groq.com/docs/deprecations)),
+  > returning `model_decommissioned` errors as of this submission. `openai/gpt-oss-120b` and
+  > `openai/gpt-oss-20b` are Groq's official recommended replacements for these exact models, so
+  > they're used here as drop-in equivalents preserving the same "small model for extraction, larger
+  > model for tool-calling" architecture the spec intended.
 - **Database:** PostgreSQL (via `DATABASE_URL`; a free instance from [Neon](https://neon.tech) or [Supabase](https://supabase.com) works fine). MySQL is also supported by swapping the URL scheme. SQLite is available as a local-only fallback but is **not** what the assignment spec asks for.
 
 ## LangGraph Agent — Role & Tools
